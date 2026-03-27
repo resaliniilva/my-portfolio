@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <!-- ================= BASIC ================= -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- 🌼 TITLE -->
+    <title>Resalini Ilva | Portfolio</title>
+
+    <!-- 🔍 SEO -->
+    <meta name="description" content="Portfolio Resalini Ilva - Student & Taekwondo Athlete" />
+    <meta name="author" content="Resalini Ilva" />
+
+    <!-- 🎨 THEME -->
+    <meta name="theme-color" content="#facc15" />
+
+    <!-- ================= STYLE ================= -->
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+      }
+
+      /* ================= INTRO SCREEN ================= */
+      #intro {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #fffde7, #facc15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 9999;
+        transition: opacity 0.8s ease, visibility 0.8s;
+      }
+
+      #intro.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      /* TEXT */
+      .intro-title {
+        font-size: 32px;
+        font-weight: bold;
+        color: #1f2937;
+        animation: fadeUp 1s ease forwards;
+      }
+
+      .intro-subtitle {
+        margin-top: 10px;
+        font-size: 16px;
+        color: #374151;
+        opacity: 0;
+        animation: fadeUp 1s ease forwards;
+        animation-delay: 0.5s;
+      }
+
+      /* LOADING BAR */
+      .loader-bar {
+        width: 0;
+        height: 4px;
+        background: #ca8a04;
+        margin-top: 20px;
+        border-radius: 10px;
+        animation: loadBar 2s ease forwards;
+      }
+
+      /* ANIMASI */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes loadBar {
+        from { width: 0; }
+        to { width: 200px; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 🌼 INTRO ANIMATION -->
+    <div id="intro">
+      <div class="intro-title">Resalini Ilva</div>
+      <div class="intro-subtitle">Student • Athlete </div>
+      <div class="loader-bar"></div>
+    </div>
+
+    <!-- 🌐 ROOT APP -->
+    <div id="root"></div>
+
+    <!-- 🚀 SCRIPT -->
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- ✨ HILANGKAN INTRO -->
+    <script>
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("intro").classList.add("hidden");
+        }, 2300);
+      });
+    </script>
+  </body>
+</html>

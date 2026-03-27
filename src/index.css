@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ================= BASE ================= */
+@layer base {
+  :root {
+    --background: 48 100% 96%;
+    --foreground: 220 20% 15%;
+    --primary: 45 100% 55%;
+    --border: 48 30% 80%;
+  }
+
+  body {
+    @apply text-foreground;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+
+    /* 🌼 BACKGROUND ANIMASI */
+    background: linear-gradient(-45deg, #fffde7, #fef08a, #fde047, #facc15);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  h1,h2,h3,h4,h5,h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+/* ================= CURSOR GLOW ================= */
+.cursor-glow {
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(250,204,21,0.35) 0%, transparent 70%);
+  pointer-events: none;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  mix-blend-mode: multiply;
+}
+
+/* ================= COMPONENT ================= */
+@layer components {
+
+  /* GLASS PREMIUM */
+  .glass {
+    @apply bg-white/40 backdrop-blur-xl border border-white/30 rounded-2xl;
+    box-shadow: 0 10px 40px rgba(250,204,21,0.2);
+  }
+
+  /* BUTTON PREMIUM */
+  .btn-premium {
+    @apply px-6 py-2 rounded-full font-medium;
+    background: linear-gradient(135deg, #facc15, #eab308);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-premium:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 30px rgba(250,204,21,0.7);
+  }
+
+  /* SHIMMER BUTTON */
+  .btn-premium::after {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(255,255,255,0.6),
+      transparent
+    );
+    top: 0;
+    left: -100%;
+    transition: 0.6s;
+  }
+
+  .btn-premium:hover::after {
+    left: 100%;
+  }
+
+  /* CARD */
+  .card-hover {
+    transition: all 0.35s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 60px rgba(250,204,21,0.35);
+  }
+
+  /* TEXT GRADIENT */
+  .text-gradient {
+    background: linear-gradient(135deg, #facc15, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* ================= PARTICLE ================= */
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(250,204,21,0.6);
+  border-radius: 50%;
+  animation: floatParticle 10s linear infinite;
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ================= GLOBAL HOVER SYSTEM ================= */
+
+/* SMOOTH */
+.hover-smooth {
+  transition: all 0.3s ease;
+}
+
+/* CARD */
+.hover-card {
+  transition: all 0.4s ease;
+}
+
+.hover-card:hover {
+  transform: translateY(-10px) scale(1.04);
+  box-shadow: 0 25px 70px rgba(250, 204, 21, 0.45);
+}
+
+/* BUTTON */
+.hover-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.hover-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(250, 204, 21, 0.6);
+}
+
+/* IMAGE */
+.hover-image {
+  overflow: hidden;
+}
+
+.hover-image img {
+  transition: 0.4s ease;
+}
+
+.hover-image:hover img {
+  transform: scale(1.12);
+  filter: brightness(1.1);
+}
+
+/* TEXT */
+.hover-text {
+  transition: 0.3s;
+}
+
+.hover-text:hover {
+  color: #facc15;
+  text-shadow: 0 0 12px rgba(250, 204, 21, 0.8);
+}
+
+/* ICON */
+.hover-icon {
+  transition: 0.3s;
+}
+
+.hover-icon:hover {
+  transform: rotate(8deg) scale(1.2);
+  color: #facc15;
+}
+
+/* SUPER */
+.super-hover {
+  transition: all 0.4s ease;
+}
+
+.super-hover:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 30px 80px rgba(250, 204, 21, 0.5);
+  filter: brightness(1.05);
+}
+
+/* BORDER GLOW */
+.hover-border {
+  border: 2px solid transparent;
+  transition: 0.3s;
+}
+
+.hover-border:hover {
+  border-color: #facc15;
+  box-shadow: 0 0 25px rgba(250, 204, 21, 0.7);
+}
